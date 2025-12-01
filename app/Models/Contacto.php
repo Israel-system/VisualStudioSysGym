@@ -1,0 +1,35 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+class Contacto extends Model
+{
+    use HasFactory;
+
+    protected $fillable = [
+        'nombre',
+        'email',
+        'asunto',
+        'mensaje',
+        'leido',
+    ];
+
+    protected $casts = [
+        'leido' => 'boolean',
+    ];
+
+    /**
+     * Marcar como leído
+     */
+    public function marcarComoLeido()
+    {
+        $this->update(['leido' => true]);
+    }
+}
+
+
+
+
